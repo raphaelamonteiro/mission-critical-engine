@@ -5,25 +5,25 @@
 #define TUI_H
 
 #include <stdint.h>
-#include "ring_buffer.h"
 
-/* Clears the terminal screen and moves the cursor to home. */
-void tui_clear_screen(void);
+void tui_init(const char *scenario_name);
 
-/* Renders the main dashboard. */
-void tui_render_dashboard(
+void tui_update(
     uint32_t received,
     uint32_t processed,
     uint32_t corrupted,
     uint32_t timeouts,
-    uint32_t duplicates,
-    const RingBuffer *main_buf,
-    const RingBuffer *dlq_buf,
-    const char *scenario_name);
+    uint32_t duplicates);
 
-/* Event logging helpers */
 void tui_log_ok(uint32_t seq_id);
 void tui_log_dlq(uint32_t seq_id, const char *reason);
 void tui_log_dup(uint32_t seq_id);
+
+void tui_shutdown(
+    uint32_t received,
+    uint32_t processed,
+    uint32_t corrupted,
+    uint32_t timeouts,
+    uint32_t duplicates);
 
 #endif /* TUI_H */

@@ -2,13 +2,13 @@
 
 <div align="center">
 
-![Standard: C11](https://img.shields.io/badge/C11-ISO%2FIEC%209899%3A2011-8B5CF6.svg?style=flat-square&logo=c&logoColor=white) 
-![Allocation: Zero Dynamic Heap](https://img.shields.io/badge/Memory-Zero%20Heap%20(No%20malloc)-6366F1.svg?style=flat-square) 
-![Quality: Strict Compiler](https://img.shields.io/badge/Compiler-Strict%20Pedantic-3B82F6.svg?style=flat-square) 
-![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-60A5FA.svg?style=flat-square) 
-![License: MIT](https://img.shields.io/badge/License-MIT-A78BFA.svg?style=flat-square) 
+![Standard: C11](https://img.shields.io/badge/C11-ISO%2FIEC%209899%3A2011-8B5CF6.svg?style=flat-square&logo=c&logoColor=white)
+![Allocation: Zero Dynamic Heap](<https://img.shields.io/badge/Memory-Zero%20Heap%20(No%20malloc)-6366F1.svg?style=flat-square>)
+![Quality: Strict Compiler](https://img.shields.io/badge/Compiler-Strict%20Pedantic-3B82F6.svg?style=flat-square)
+![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-60A5FA.svg?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-A78BFA.svg?style=flat-square)
 
-![DevFest 2026](https://img.shields.io/badge/DevFest-2026-8B5CF6.svg?style=flat-square) 
+![DevFest 2026](https://img.shields.io/badge/DevFest-2026-8B5CF6.svg?style=flat-square)
 ![São José dos Campos](https://img.shields.io/badge/Location-S%C3%A3o%20Jos%C3%A9%20dos%20Campos-6366F1.svg?style=flat-square)
 
 **A high-resilience space telemetry simulation demonstrating fault-tolerance principles in critical systems without relying on `try/catch` blocks.**
@@ -42,7 +42,7 @@ The **Mission Critical Engine** demonstrates how software engineering in **pure 
 ## 🏛️ System Architecture
 
 ```text
-       🛰️ [SATELLITE / ORBITAL TRANSMITTER]
+       [SATELLITE / ORBITAL TRANSMITTER]
                        │
              (Radio Link / Cosmic Noise)
                        │  [Bit-flip via XOR / Delay / Retransmission]
@@ -67,7 +67,7 @@ The **Mission Critical Engine** demonstrates how software engineering in **pure 
                 │
                 └──( Valid Frame O(1) )────────────► [ Mission Consumer ]
                                                      [ TrueColor TUI Dashboard ]
-````
+```
 
 ## 🛡️ The 4 Pillars of Resilience
 
@@ -185,7 +185,7 @@ mission-critical-engine/
 │   ├── ring_buffer.h     # Static circular buffer (Zero Heap)
 │   ├── telemetry.h       # TelemetryPacket structure and _Static_assert
 │   ├── timeout.h         # Monotonic clock and deadline control
-│   └── tui.h             # ANSI TrueColor terminal rendering
+│   └── tui.h             # ANSI TrueColor terminal rendering (Text-based User Interface)
 ├── src/
 │   ├── fault_injector.c  # Radiation simulation via bitwise XOR
 │   ├── idempotency.c     # ID history and duplicate detection
@@ -202,10 +202,9 @@ mission-critical-engine/
 └── README.md             # This documentation
 ```
 
-
 ## 🎤 About the Talk: "Beyond Try/Catch: How to Design Resilient Software for the Real World?"
 
-> *"Handling exceptions after they happen is easy. The real challenge of mission-critical software engineering is designing systems that contain failures and prevent invalid states from propagating."*
+> _"Handling exceptions after they happen is easy. The real challenge of mission-critical software engineering is designing systems that contain failures and prevent invalid states from propagating."_
 
 This repository was built to serve as both the source code and an interactive laboratory for the talk:
 
