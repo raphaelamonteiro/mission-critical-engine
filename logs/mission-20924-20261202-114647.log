@@ -1,0 +1,108 @@
+[2026-12-02 11:46:47] ============================================================
+[2026-12-02 11:46:47]           MISSION CONTROL // OPERATIONS LOG
+[2026-12-02 11:46:47] ============================================================
+[2026-12-02 11:46:47] MISSION ID: MCE-20924
+[2026-12-02 11:46:47] PROCESS ID: 20924
+[2026-12-02 11:46:47] EXECUTION MODE: REPLAY (CSV)
+[2026-12-02 11:46:47] ------------------------------------------------------------
+[2026-12-02 11:46:47] MISSION SESSION INITIALIZED
+[2026-12-02 11:46:47] ------------------------------------------------------------
+[2026-12-02 11:46:48] [DLQ] Packet 1 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:46:49] [OK] Packet 2 processed successfully
+[2026-12-02 11:46:50] [OK] Packet 3 processed successfully
+[2026-12-02 11:46:51] [OK] Packet 4 processed successfully
+[2026-12-02 11:46:52] [OK] Packet 5 processed successfully
+[2026-12-02 11:46:53] [DLQ] Packet 6 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:46:53] [OK] Packet 7 processed successfully
+[2026-12-02 11:46:54] [OK] Packet 8 processed successfully
+[2026-12-02 11:46:55] [OK] Packet 9 processed successfully
+[2026-12-02 11:46:56] [OK] Packet 10 processed successfully
+[2026-12-02 11:46:57] [OK] Packet 11 processed successfully
+[2026-12-02 11:46:58] [OK] Packet 12 processed successfully
+[2026-12-02 11:46:59] [OK] Packet 13 processed successfully
+[2026-12-02 11:47:00] [OK] Packet 14 processed successfully
+[2026-12-02 11:47:01] [OK] Packet 15 processed successfully
+[2026-12-02 11:47:01] [OK] Packet 16 processed successfully
+[2026-12-02 11:47:02] [DLQ] Packet 17 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:03] [OK] Packet 18 processed successfully
+[2026-12-02 11:47:04] [OK] Packet 19 processed successfully
+[2026-12-02 11:47:05] [OK] Packet 20 processed successfully
+[2026-12-02 11:47:06] [OK] Packet 21 processed successfully
+[2026-12-02 11:47:07] [DLQ] Packet 14 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:07] [OK] Packet 22 processed successfully
+[2026-12-02 11:47:08] [DUP] Packet 15 discarded
+[2026-12-02 11:47:09] [OK] Packet 23 processed successfully
+[2026-12-02 11:47:10] [DUP] Packet 18 discarded
+[2026-12-02 11:47:11] [OK] Packet 24 processed successfully
+[2026-12-02 11:47:12] [DUP] Packet 19 discarded
+[2026-12-02 11:47:13] [OK] Packet 25 processed successfully
+[2026-12-02 11:47:14] [DUP] Packet 20 discarded
+[2026-12-02 11:47:15] [OK] Packet 26 processed successfully
+[2026-12-02 11:47:16] [OK] Packet 27 processed successfully
+[2026-12-02 11:47:16] [OK] Packet 28 processed successfully
+[2026-12-02 11:47:17] [OK] Packet 29 processed successfully
+[2026-12-02 11:47:18] [OK] Packet 30 processed successfully
+[2026-12-02 11:47:19] [DLQ] Packet 31 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:20] [OK] Packet 32 processed successfully
+[2026-12-02 11:47:21] [OK] Packet 33 processed successfully
+[2026-12-02 11:47:22] [OK] Packet 34 processed successfully
+[2026-12-02 11:47:23] [OK] Packet 35 processed successfully
+[2026-12-02 11:47:24] [OK] Packet 36 processed successfully
+[2026-12-02 11:47:24] [OK] Packet 37 processed successfully
+[2026-12-02 11:47:25] [OK] Packet 38 processed successfully
+[2026-12-02 11:47:26] [OK] Packet 39 processed successfully
+[2026-12-02 11:47:27] [OK] Packet 40 processed successfully
+[2026-12-02 11:47:28] [OK] Packet 41 processed successfully
+[2026-12-02 11:47:29] [OK] Packet 42 processed successfully
+[2026-12-02 11:47:30] [DLQ] Packet 43 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:31] [OK] Packet 44 processed successfully
+[2026-12-02 11:47:32] [OK] Packet 45 processed successfully
+[2026-12-02 11:47:32] [OK] Packet 46 processed successfully
+[2026-12-02 11:47:33] [OK] Packet 47 processed successfully
+[2026-12-02 11:47:34] [OK] Packet 48 processed successfully
+[2026-12-02 11:47:35] [OK] Packet 49 processed successfully
+[2026-12-02 11:47:36] [OK] Packet 50 processed successfully
+[2026-12-02 11:47:37] [OK] Packet 51 processed successfully
+[2026-12-02 11:47:38] [DLQ] Packet 52 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:38] [OK] Packet 53 processed successfully
+[2026-12-02 11:47:39] [DLQ] Packet 54 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:40] [DLQ] Packet 55 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:41] [OK] Packet 56 processed successfully
+[2026-12-02 11:47:42] [OK] Packet 57 processed successfully
+[2026-12-02 11:47:43] [OK] Packet 58 processed successfully
+[2026-12-02 11:47:44] [OK] Packet 59 processed successfully
+[2026-12-02 11:47:45] [OK] Packet 60 processed successfully
+[2026-12-02 11:47:46] [OK] Packet 61 processed successfully
+[2026-12-02 11:47:47] [OK] Packet 62 processed successfully
+[2026-12-02 11:47:48] [OK] Packet 63 processed successfully
+[2026-12-02 11:47:49] [OK] Packet 64 processed successfully
+[2026-12-02 11:47:50] [DLQ] Packet 65 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:50] [DLQ] Packet 66 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:51] [DLQ] Packet 67 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:52] [OK] Packet 68 processed successfully
+[2026-12-02 11:47:53] [OK] Packet 69 processed successfully
+[2026-12-02 11:47:54] [OK] Packet 70 processed successfully
+[2026-12-02 11:47:55] [OK] Packet 71 processed successfully
+[2026-12-02 11:47:56] [OK] Packet 72 processed successfully
+[2026-12-02 11:47:57] [OK] Packet 73 processed successfully
+[2026-12-02 11:47:58] [DLQ] Packet 74 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:47:58] [OK] Packet 75 processed successfully
+[2026-12-02 11:47:59] [OK] Packet 76 processed successfully
+[2026-12-02 11:48:00] [OK] Packet 77 processed successfully
+[2026-12-02 11:48:01] [OK] Packet 78 processed successfully
+[2026-12-02 11:48:02] [OK] Packet 79 processed successfully
+[2026-12-02 11:48:03] [OK] Packet 80 processed successfully
+[2026-12-02 11:48:04] [DLQ] Packet 81 isolated: REJECTED_FULL
+[2026-12-02 11:48:04] [DLQ] Packet 82 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:48:05] [DLQ] Packet 83 isolated: REJECTED_FULL
+[2026-12-02 11:48:06] [DLQ] Packet 84 isolated: REJECTED_FULL
+[2026-12-02 11:48:07] [DLQ] Packet 85 isolated: REJECTED_FULL
+[2026-12-02 11:48:08] [DLQ] Packet 86 isolated: REJECTED_FULL
+[2026-12-02 11:48:09] [DLQ] Packet 87 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:48:10] [DLQ] Packet 88 isolated: REJECTED_FULL
+[2026-12-02 11:48:11] [DLQ] Packet 89 isolated: REJECTED_FULL
+[2026-12-02 11:48:11] [DLQ] Packet 90 isolated: REJECTED_FULL
+[2026-12-02 11:48:12] [DLQ] Packet 91 isolated: REJECTED_FULL
+[2026-12-02 11:48:13] [DLQ] Packet 92 isolated: REJECTED_FULL
+[2026-12-02 11:48:14] [DLQ] Packet 93 isolated: REJECTED_FULL
+[2026-12-02 11:48:15] [DLQ] Packet 94 isolated: REJECTED_FULL
