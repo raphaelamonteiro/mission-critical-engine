@@ -1,0 +1,44 @@
+[2026-12-02 11:12:32] ============================================================
+[2026-12-02 11:12:32]           MISSION CONTROL // OPERATIONS LOG
+[2026-12-02 11:12:32] ============================================================
+[2026-12-02 11:12:32] MISSION ID: MCE-02744
+[2026-12-02 11:12:32] PROCESS ID: 2744
+[2026-12-02 11:12:32] EXECUTION MODE: REPLAY (CSV)
+[2026-12-02 11:12:32] ------------------------------------------------------------
+[2026-12-02 11:12:32] MISSION SESSION INITIALIZED
+[2026-12-02 11:12:32] ------------------------------------------------------------
+[2026-12-02 11:12:32] [DLQ] Packet 1 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:12:32] [OK] Packet 2 processed successfully
+[2026-12-02 11:12:33] [OK] Packet 3 processed successfully
+[2026-12-02 11:12:34] [OK] Packet 4 processed successfully
+[2026-12-02 11:12:35] [OK] Packet 5 processed successfully
+[2026-12-02 11:12:36] [DLQ] Packet 6 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:12:37] [OK] Packet 7 processed successfully
+[2026-12-02 11:12:38] [OK] Packet 8 processed successfully
+[2026-12-02 11:12:39] [OK] Packet 9 processed successfully
+[2026-12-02 11:12:39] [OK] Packet 10 processed successfully
+[2026-12-02 11:12:40] [OK] Packet 11 processed successfully
+[2026-12-02 11:12:41] [OK] Packet 12 processed successfully
+[2026-12-02 11:12:42] [OK] Packet 13 processed successfully
+[2026-12-02 11:12:43] [OK] Packet 14 processed successfully
+[2026-12-02 11:12:44] [OK] Packet 15 processed successfully
+[2026-12-02 11:12:44] [OK] Packet 16 processed successfully
+[2026-12-02 11:12:45] [DLQ] Packet 17 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:12:46] [OK] Packet 18 processed successfully
+[2026-12-02 11:12:47] [OK] Packet 19 processed successfully
+[2026-12-02 11:12:48] [OK] Packet 20 processed successfully
+[2026-12-02 11:12:49] [OK] Packet 21 processed successfully
+[2026-12-02 11:12:50] [DLQ] Packet 14 isolated: CRC (RAIO COSMICO)
+[2026-12-02 11:12:51] [OK] Packet 22 processed successfully
+[2026-12-02 11:12:51] [DUP] Packet 15 discarded
+[2026-12-02 11:12:52] [OK] Packet 23 processed successfully
+[2026-12-02 11:12:53] [DUP] Packet 18 discarded
+[2026-12-02 11:12:54] [OK] Packet 24 processed successfully
+[2026-12-02 11:12:55] [DUP] Packet 19 discarded
+[2026-12-02 11:12:56] [OK] Packet 25 processed successfully
+[2026-12-02 11:12:56] [DUP] Packet 20 discarded
+[2026-12-02 11:12:57] [OK] Packet 26 processed successfully
+[2026-12-02 11:12:58] [OK] Packet 27 processed successfully
+[2026-12-02 11:12:59] [OK] Packet 28 processed successfully
+[2026-12-02 11:13:00] [OK] Packet 29 processed successfully
+[2026-12-02 11:13:01] [OK] Packet 30 processed successfully
