@@ -1,56 +1,55 @@
-# Demo: The Cosmic Ray (O Raio Cósmico)
+# Video & Stage Demo Script (`DEMO.md`)
 
-## 1. Execução
-
-Execute o projeto utilizando:
-
-bash
+## 1. Pre-Flight Build Check
+Run a clean build with all strict C11 flags before recording or stepping on stage:
 
 ```bash
-make run
+make clean && make
 ```
 
-## 2. Estado inicial: Pacote íntegro
+Confirm zero warnings and zero errors.
 
-Explique à audiência:
+---
 
-> "O pacote de telemetria chega intacto. O sistema calcula seu CRC32, compara com a assinatura esperada e confirma que os dados estão íntegros. Por isso, recebemos o status `PKT_OK`."
+## 2. Launching the Deterministic Replay Demo
+Execute the engine in `REPLAY` mode using the recorded telemetry CSV:
 
-O que acontece tecnicamente:
+```bash
+./build/engine --replay data/telemetry_log.csv --delay 400
+```
 
-- O pacote é criado.
-- O CRC32 é calculado.
-- A integridade é validada.
-- O pacote é aceito pelo sistema.
+*(For live synthetic chaos without a CSV file, run `./build/engine --delay 800`.)*
 
-## 3. Simulação: O raio cósmico
+---
 
-Ação: modifique intencionalmente algum dado do pacote em `main.c` ou aguarde o mecanismo de simulação de corrupção executar.
+## 3. What to Highlight on the TrueColor TUI
+As the dashboard updates in-place (no terminal flicker), walk the audience through each visual element:
 
-Explique à audiência:
+1. **Header (`MISSION CONTROL / DEEP SPACE NETWORK`):**
+   - Displays the active `SCENARIO: REPLAY` (or `DEMO`) in lavender.
+2. **Live Counters (`MISSION STATUS`):**
+   - `RECEIVED` (white): Total frames ingested from the CSV stream.
+   - `PROCESSED` (neon green): Frames that passed Timeout, CRC32, and Idempotency.
+   - `CORRUPTED` (alert red): Frames isolated in the Dead-Letter Queue due to CRC mismatch.
+   - `TIMEOUTS` (yellow): Stale frames isolated in the DLQ after exceeding `TIMEOUT_MS` (500 ms).
+   - `DUPLICATES` (cyan): Retransmitted frames safely discarded by the sliding window.
+3. **Rolling Event Feed (`RECENT TELEMETRY (LAST 5 EVENTS)`):**
+   - Shows color-coded `[OK]`, `[DLQ]`, and `[DUP]` events in real time.
+4. **Completion Banner:**
+   - Transitions from `SYSTEM STATUS: LIVE` (cyan) to `MISSION COMPLETE` (green) at EOF.
 
-> "Agora vamos imaginar que um raio cósmico atingiu nossa nave e alterou um único bit da memória. Parece pouco, mas em um sistema crítico, um único bit pode fazer toda a diferença."
+---
 
-## 4. Resultado: Corrupção detectada
+## 4. Forensic Audit Log Inspection
+After the replay finishes, open the generated mission log in `logs/` to show post-mortem auditability:
 
-Explique à audiência:
+```bash
+# List generated logs and view the latest one
+ls -lt logs/
+cat logs/mission-*.log
+```
 
-> "O CRC32 identifica que os dados não correspondem mais à assinatura original. O sistema registra `PKT_CORRUPTED` e rejeita o pacote. O mais importante: o programa continua funcionando."
-
-O que acontece tecnicamente:
-
-- O conteúdo do pacote é alterado.
-- O CRC32 é recalculado.
-- A assinatura calculada diverge da original.
-- O sistema identifica a corrupção.
-- O pacote é rejeitado.
-
-## 5. Mensagem principal da demonstração
-
-> "Percebam que não precisamos esperar o sistema quebrar para descobrir que algo deu errado. Detectamos a corrupção, isolamos o dado inválido e continuamos operando."
-
-Conexão com a palestra — Além do Try/Catch:
-
-Não estamos simplesmente tratando uma exceção depois que o problema acontece. Estamos verificando continuamente a integridade dos dados e impedindo que informações corrompidas avancem pelo sistema.
-
-A grande lição: um sistema resiliente não é aquele em que falhas nunca acontecem, mas aquele que consegue detectá-las e sobreviver a elas.
+Point out:
+- `MISSION ID` and `PROCESS ID` header.
+- Timestamped `[OK]`, `[DLQ]`, and `[DUP]` entries flushed immediately during execution.
+- Final `MISSION EXECUTION REPORT` summary matching the TUI counters.

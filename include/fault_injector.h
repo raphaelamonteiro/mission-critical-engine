@@ -1,3 +1,11 @@
+/**
+ * @file fault_injector.h
+ * @brief Deterministic chaos engineering module simulating cosmic ray bit-flips.
+ *
+ * Injects controlled Single-Event Upsets (SEU) into telemetry frames using a
+ * fixed PRNG seed so resilience behavior is repeatable during verification and demos.
+ */
+
 #ifndef FAULT_INJECTOR_H
 #define FAULT_INJECTOR_H
 
@@ -6,31 +14,20 @@
 #include "telemetry.h"
 #include "config.h"
 
-/*
- * Initializes the random number generator with default seed.
- */
+/* Initializes the PRNG with the default compile-time seed (RANDOM_SEED). */
 void fault_injector_init(void);
 
-/*
- * Initializes the random number generator with a custom seed.
- */
+/* Initializes the PRNG with an explicit caller-supplied seed. */
 void fault_injector_init_with_seed(uint32_t seed);
 
-/*
- * Sets the corruption probability (0 to 100 percentage).
- */
+/* Configures the packet corruption probability (clamped to 0..100 percent). */
 void fault_injector_set_rate(uint32_t rate_pct);
 
-/*
- * Retrieves the current corruption rate.
- */
+/* Returns the currently configured corruption probability (0..100). */
 uint32_t fault_injector_get_rate(void);
 
-/*
- * Attempts to corrupt a packet (simulates a cosmic ray bit-flip).
- * Returns true  -> packet was corrupted
- * Returns false -> packet survived intact
- */
+/* Attempts to corrupt a packet payload via single-bit XOR (simulates a cosmic ray).
+ * Returns true if the packet was mutated, false if it survived intact. */
 bool fault_injector_corrupt(TelemetryPacket *pkt);
 
 #endif /* FAULT_INJECTOR_H */
