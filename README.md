@@ -18,8 +18,7 @@
 ---
 
 <p align="center">
-  <a href="./README-PT.md">🇧🇷 Português</a> • 
-  <a href="./README.md">🇺🇸 English</a>
+  🇺🇸 English | <a href="./README.pt-BR.md">🇧🇷 Português</a>
 </p>
 
 ---

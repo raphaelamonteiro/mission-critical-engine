@@ -1,3 +1,5 @@
+🇺🇸 English | [🇧🇷 Português](C_CONCEPTS.pt-BR.md)
+
 # C11 Concepts & The 4 Pillars of Resilience
 
 This guide maps the C11 language constructs used in **Mission Critical Engine** directly to the 4 pillars of resilient systems presented in **"Além do Try/Catch"**.

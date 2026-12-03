@@ -1,0 +1,38 @@
+[2026-12-02 20:50:55] ============================================================
+[2026-12-02 20:50:55]           MISSION CONTROL // OPERATIONS LOG
+[2026-12-02 20:50:55] ============================================================
+[2026-12-02 20:50:55] MISSION ID: MCE-11656
+[2026-12-02 20:50:55] PROCESS ID: 11656
+[2026-12-02 20:50:55] EXECUTION MODE: REPLAY (CSV)
+[2026-12-02 20:50:55] ------------------------------------------------------------
+[2026-12-02 20:50:55] MISSION SESSION INITIALIZED
+[2026-12-02 20:50:55] ------------------------------------------------------------
+[2026-12-02 20:50:55] [DLQ] Packet 1 isolated: CRC (RAIO COSMICO)
+[2026-12-02 20:50:56] [OK] Packet 2 processed successfully
+[2026-12-02 20:50:57] [OK] Packet 3 processed successfully
+[2026-12-02 20:50:57] [OK] Packet 4 processed successfully
+[2026-12-02 20:50:58] [OK] Packet 5 processed successfully
+[2026-12-02 20:50:59] [DLQ] Packet 6 isolated: CRC (RAIO COSMICO)
+[2026-12-02 20:51:00] [OK] Packet 7 processed successfully
+[2026-12-02 20:51:01] [OK] Packet 8 processed successfully
+[2026-12-02 20:51:02] [OK] Packet 9 processed successfully
+[2026-12-02 20:51:03] [OK] Packet 10 processed successfully
+[2026-12-02 20:51:04] [OK] Packet 11 processed successfully
+[2026-12-02 20:51:05] [OK] Packet 12 processed successfully
+[2026-12-02 20:51:06] [OK] Packet 13 processed successfully
+[2026-12-02 20:51:07] [OK] Packet 14 processed successfully
+[2026-12-02 20:51:08] [OK] Packet 15 processed successfully
+[2026-12-02 20:51:09] [OK] Packet 16 processed successfully
+[2026-12-02 20:51:10] [DLQ] Packet 17 isolated: CRC (RAIO COSMICO)
+[2026-12-02 20:51:11] [OK] Packet 18 processed successfully
+[2026-12-02 20:51:12] [OK] Packet 19 processed successfully
+[2026-12-02 20:51:13] [OK] Packet 20 processed successfully
+[2026-12-02 20:51:14] [OK] Packet 21 processed successfully
+[2026-12-02 20:51:15] [DLQ] Packet 14 isolated: TIMEOUT
+[2026-12-02 20:51:16] [OK] Packet 22 processed successfully
+[2026-12-02 20:51:17] [DLQ] Packet 15 isolated: TIMEOUT
+[2026-12-02 20:51:18] [OK] Packet 23 processed successfully
+[2026-12-02 20:51:19] [DUP] Packet 18 discarded
+[2026-12-02 20:51:20] [OK] Packet 24 processed successfully
+[2026-12-02 20:51:21] [DUP] Packet 19 discarded
+[2026-12-02 20:51:22] [OK] Packet 25 processed successfully

@@ -1,3 +1,5 @@
+🇺🇸 English | [🇧🇷 Português](ARCHITECTURE.pt-BR.md)
+
 # Architecture & FDIR Pipeline
 
 ## 1. End-to-End Telemetry Data Flow

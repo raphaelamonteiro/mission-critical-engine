@@ -36,7 +36,6 @@ int main(int argc, char *argv[])
 {
     bool use_replay = false;
     const char *csv_file = NULL;
-    uint32_t current_line = 0;
     int delay_ms = 800;
 
     for (int i = 1; i < argc; i++)
@@ -70,9 +69,24 @@ int main(int argc, char *argv[])
     uint32_t corrupted = 0;
     uint32_t timeouts = 0;
     uint32_t duplicates = 0;
+    uint32_t rejected_full = 0;
+
+    /* FIX 3: Open file ONCE */
+    FILE *csv_handle = NULL;
+    if (use_replay)
+    {
+        csv_handle = fopen(csv_file, "r");
+        if (!csv_handle)
+        {
+            fprintf(stderr, "ERROR: Could not open %s\n", csv_file);
+            return 1;
+        }
+    }
 
     tui_init(use_replay ? "REPLAY (CSV)" : "DEMO (RANDOM)");
     tui_update(received, processed, corrupted, timeouts, duplicates);
+
+    uint64_t max_timestamp_seen = 0; /* Used to compute timeout in CSV replay mode */
 
     while (1)
     {
@@ -80,9 +94,9 @@ int main(int argc, char *argv[])
 
         if (use_replay)
         {
-            if (!read_telemetry_csv(csv_file, &pkt, &current_line))
+            if (!read_telemetry_csv(csv_handle, &pkt))
             {
-                break;
+                break; /* EOF */
             }
         }
         else
@@ -95,31 +109,47 @@ int main(int argc, char *argv[])
 
         received++;
 
-        /* 1. Transmissor sela o pacote com CRC */
-        pkt.crc32 = integrity_compute_crc32(&pkt, offsetof(TelemetryPacket, crc32));
+        /* FIX 1: Timeout logic for CSV replay */
+        bool is_timeout = false;
+        if (use_replay)
+        {
+            if (pkt.timestamp_ms > max_timestamp_seen)
+            {
+                max_timestamp_seen = pkt.timestamp_ms;
+            }
+            /* If current packet is more than 500ms behind the max seen timestamp, treat as timeout */
+            if (max_timestamp_seen - pkt.timestamp_ms > TIMEOUT_MS)
+            {
+                is_timeout = true;
+            }
+        }
+        else
+        {
+            is_timeout = timeout_is_expired(pkt.timestamp_ms, TIMEOUT_MS);
+        }
 
-        /* 2. O Caos ataca (Agora funciona no Replay também!) */
+        pkt.crc32 = integrity_compute_crc32(&pkt, offsetof(TelemetryPacket, crc32));
         bool hit_by_ray = fault_injector_corrupt(&pkt);
 
-        /* 3. PIPELINE RESILIENTE (Checando todos os retornos - NASA Power of 10) */
-        if (timeout_is_expired(pkt.timestamp_ms, TIMEOUT_MS))
+        /* FIX 2: Check if buffer is full BEFORE idempotency */
+        if (rb_is_full(&main_buffer))
+        {
+            rejected_full++;
+            tui_log_dlq(pkt.seq_id, "REJECTED_FULL");
+        }
+        else if (is_timeout)
         {
             timeouts++;
             if (!rb_push(&dlq, &pkt))
-            {
-                // Se a DLQ encher, contamos como perda silenciosa (mas tratada)
                 printf("DLQ OVERFLOW\n");
-            }
             tui_log_dlq(pkt.seq_id, "TIMEOUT");
         }
         else if (!integrity_verify_packet(&pkt))
         {
             corrupted++;
             if (!rb_push(&dlq, &pkt))
-            {
                 printf("DLQ OVERFLOW\n");
-            }
-            tui_log_dlq(pkt.seq_id, hit_by_ray ? "CRC (RAIO COSMICO)" : "CRC INVALIDO");
+            tui_log_dlq(pkt.seq_id, hit_by_ray ? "CRC (COSMIC RAY)" : "CRC INVALID");
         }
         else if (idempotency_is_duplicate(&idempotency, pkt.seq_id))
         {
@@ -129,32 +159,28 @@ int main(int argc, char *argv[])
         else
         {
             processed++;
-            if (!rb_push(&main_buffer, &pkt))
-            {
-                // BACKPRESSURE! O buffer encheu e rejeitou o pacote
-                tui_log_dlq(pkt.seq_id, "REJECTED_FULL");
-            }
-            else
-            {
-                tui_log_ok(pkt.seq_id);
-            }
+            rb_push(&main_buffer, &pkt);
+            tui_log_ok(pkt.seq_id);
         }
 
-        /* 4. CONSUMIDOR LENTO: Só esvazia o buffer a cada 20 pacotes */
-        /* Isso força o Ring Buffer a encher e mostra o Backpressure */
+        /* Slow Consumer (Backpressure) */
         if (received % 20 == 0)
         {
             TelemetryPacket out;
-            if (rb_pop(&main_buffer, &out))
-            {
-                /* Pacote consumido */
-            }
+            rb_pop(&main_buffer, &out);
         }
 
         tui_update(received, processed, corrupted, timeouts, duplicates);
         wait_ms(delay_ms);
     }
 
+    if (csv_handle)
+    {
+        fclose(csv_handle);
+        csv_handle = NULL;
+    }
+
+    printf("\n[TOTAL] Packets rejected by Backpressure: %u\n", rejected_full);
     tui_shutdown(received, processed, corrupted, timeouts, duplicates);
     return EXIT_SUCCESS;
 }

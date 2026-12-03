@@ -1,3 +1,5 @@
+🇺🇸 English | [🇧🇷 Português](DEMO.pt-BR.md)
+
 # Video & Stage Demo Script (`DEMO.md`)
 
 ## 1. Pre-Flight Build Check
