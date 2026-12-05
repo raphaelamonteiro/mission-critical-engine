@@ -4,11 +4,10 @@
 
 ![Standard: C11](https://img.shields.io/badge/C11-ISO%2FIEC%209899%3A2011-8B5CF6.svg?style=flat-square&logo=c&logoColor=white)
 ![Allocation: Zero Dynamic Heap](<https://img.shields.io/badge/Memory-Zero%20Heap%20(No%20malloc)-6366F1.svg?style=flat-square>)
-![Quality: Strict Compiler](https://img.shields.io/badge/Compiler--Wall%20-Wextra%20-Wpedantic%20-Wshadow%20-Wconversion-3B82F6.svg?style=flat-square)
 ![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-60A5FA.svg?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-A78BFA.svg?style=flat-square)
 
-![Talk: Além do Try/Catch](https://img.shields.io/badge/Talk-Al%C3%A9m%20do%20Try%2FCatch-8B5CF6.svg?style=flat-square)
+![Talk: Além do Try/Catch](https://img.shields.io/badge/Talk-Al%C3%A9m%20do%20Try%2FCatch%2-8B5CF6.svg?style=flat-square)
 ![DevFest 2026](https://img.shields.io/badge/DevFest-2026-6366F1.svg?style=flat-square)
 
 **A high-resilience space telemetry engine in pure C11 demonstrating FDIR (Fault Detection, Isolation, and Recovery) without dynamic heap allocation or `try/catch` blocks.**
@@ -25,7 +24,7 @@
 
 ## 🌌 The Real-World Problem: Deutsch's Fallacies & Deep Space Telemetry
 
-In 1994, **Peter Deutsch** formulated the *Fallacies of Distributed Computing*—assumptions that software engineers routinely make at their peril:
+In 1994, **Peter Deutsch** formulated the _Fallacies of Distributed Computing_—assumptions that software engineers routinely make at their peril:
 
 1. **The network is reliable** — Cosmic rays cause Single-Event Upsets (SEU) that flip bits in transit.
 2. **Latency is zero** — Electromagnetic propagation delays make telemetry frames stale before they arrive.
@@ -35,6 +34,7 @@ In 1994, **Peter Deutsch** formulated the *Fallacies of Distributed Computing*�
 In high-level runtimes, developers often wrap fragile I/O in `try/catch` blocks and allocate objects freely on the Heap. In safety-critical aerospace systems (governed by **MISRA-C**, **DO-178C**, and **NASA JPL's Power of 10**), an uncaught exception, stack unwinding overhead, or `malloc` heap fragmentation can cause irreversible mission loss.
 
 **Mission Critical Engine** solves these challenges at the architectural level in **pure C11**:
+
 - **Zero Dynamic Heap Allocation:** All buffers and windows are statically sized at compile time.
 - **Mathematical Verification:** Every frame is validated with IEEE 802.3 CRC32 before its payload is trusted.
 - **Deterministic Bounds:** Strict $O(1)$ circular queuing and bounded sliding-window deduplication.
@@ -84,12 +84,12 @@ In high-level runtimes, developers often wrap fragile I/O in `try/catch` blocks 
 
 ## 🛡️ The 4 Pillars of Resilience
 
-| Pillar | Mechanism | Critical Guarantee |
-| :--- | :--- | :--- |
-| **1. Fault Isolation** | Static `RingBuffer` + `Dead-Letter Queue` | Zero `malloc`/`free`, $O(1)$ bounded latency, poisoned frames never reach the consumer. |
-| **2. Data Integrity** | IEEE 802.3 `CRC32` (`0xEDB88320`) + `_Static_assert` | Detects single-bit cosmic ray upsets before payload fields are read; ABI layout verified at compile time. |
-| **3. Idempotency** | Circular `IdempotencyWindow` (64 slots) | Neutralizes radio-link retransmissions; guarantees at-most-once state transitions. |
-| **4. Graceful Degradation** | Monotonic `timeout_is_expired()` | Immune to NTP/wall-clock jumps; stale frames are quarantined in the DLQ without halting execution. |
+| Pillar                      | Mechanism                                            | Critical Guarantee                                                                                        |
+| :-------------------------- | :--------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| **1. Fault Isolation**      | Static `RingBuffer` + `Dead-Letter Queue`            | Zero `malloc`/`free`, $O(1)$ bounded latency, poisoned frames never reach the consumer.                   |
+| **2. Data Integrity**       | IEEE 802.3 `CRC32` (`0xEDB88320`) + `_Static_assert` | Detects single-bit cosmic ray upsets before payload fields are read; ABI layout verified at compile time. |
+| **3. Idempotency**          | Circular `IdempotencyWindow` (64 slots)              | Neutralizes radio-link retransmissions; guarantees at-most-once state transitions.                        |
+| **4. Graceful Degradation** | Monotonic `timeout_is_expired()`                     | Immune to NTP/wall-clock jumps; stale frames are quarantined in the DLQ without halting execution.        |
 
 ---
 
@@ -98,6 +98,7 @@ In high-level runtimes, developers often wrap fragile I/O in `try/catch` blocks 
 Built with **ISO C11** and strict compiler warnings enabled (`-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion`).
 
 ### Prerequisites
+
 - `gcc` (C11-compliant: GCC on Linux/macOS or MinGW-w64 on Windows)
 - `make` (GNU Make)
 
@@ -113,7 +114,9 @@ make clean && make
 The binary supports two primary execution modes via command-line arguments:
 
 ### 1. Live Synthetic Chaos (`DEMO` mode)
+
 Generates continuous telemetry frames with deterministic PRNG fault injection (`RANDOM_SEED = 0xC0FFEE`, `FAULT_INJECTION_RATE = 20%`):
+
 ```bash
 # Default run (800ms delay between frames)
 ./build/engine
@@ -123,7 +126,9 @@ Generates continuous telemetry frames with deterministic PRNG fault injection (`
 ```
 
 ### 2. Deterministic CSV Replay (`REPLAY` mode)
+
 Replays pre-recorded telemetry frames from disk (preserving original timestamps and CRC behavior without synthetic corruption):
+
 ```bash
 # Standard telemetry replay
 ./build/engine --replay data/telemetry_log.csv --delay 400
@@ -133,6 +138,7 @@ Replays pre-recorded telemetry frames from disk (preserving original timestamps 
 ```
 
 ### 3. Using `Makefile` Targets
+
 ```bash
 make run
 make run ARGS="--replay data/telemetry_log.csv --delay 400"

@@ -47,7 +47,8 @@ uint32_t integrity_compute_crc32(const void *data, size_t len)
     return ~crc;
 }
 
-/* Verifies packet integrity before any payload field is trusted by the pipeline. */
+/* Verifies packet integrity before any payload field is trusted
+by the pipeline. */
 bool integrity_verify_packet(const TelemetryPacket *pkt)
 {
     if (pkt == NULL)
@@ -55,7 +56,8 @@ bool integrity_verify_packet(const TelemetryPacket *pkt)
         return false;
     }
 
-    /* Compute CRC over all bytes preceding crc32 using offsetof to avoid magic numbers. */
+    /* Compute CRC over all bytes preceding crc32 using offsetof
+    to avoid magic numbers. */
     uint32_t expected = integrity_compute_crc32(pkt, offsetof(TelemetryPacket, crc32));
 
     /* Constant-logic equality check against transmitted checksum. */

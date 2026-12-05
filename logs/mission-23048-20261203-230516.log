@@ -1,0 +1,121 @@
+[2026-12-03 23:05:16] ============================================================
+[2026-12-03 23:05:16]           MISSION CONTROL // OPERATIONS LOG
+[2026-12-03 23:05:16] ============================================================
+[2026-12-03 23:05:16] MISSION ID: MCE-23048
+[2026-12-03 23:05:16] PROCESS ID: 23048
+[2026-12-03 23:05:16] EXECUTION MODE: REPLAY (CSV)
+[2026-12-03 23:05:16] ------------------------------------------------------------
+[2026-12-03 23:05:16] MISSION SESSION INITIALIZED
+[2026-12-03 23:05:16] ------------------------------------------------------------
+[2026-12-03 23:05:16] [DLQ] Packet 1 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:05:17] [OK] Packet 2 processed successfully
+[2026-12-03 23:05:18] [OK] Packet 3 processed successfully
+[2026-12-03 23:05:19] [OK] Packet 4 processed successfully
+[2026-12-03 23:05:20] [OK] Packet 5 processed successfully
+[2026-12-03 23:05:21] [DLQ] Packet 6 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:05:22] [OK] Packet 7 processed successfully
+[2026-12-03 23:05:23] [OK] Packet 8 processed successfully
+[2026-12-03 23:05:23] [OK] Packet 9 processed successfully
+[2026-12-03 23:05:24] [OK] Packet 10 processed successfully
+[2026-12-03 23:05:25] [OK] Packet 11 processed successfully
+[2026-12-03 23:05:26] [OK] Packet 12 processed successfully
+[2026-12-03 23:05:27] [OK] Packet 13 processed successfully
+[2026-12-03 23:05:28] [OK] Packet 14 processed successfully
+[2026-12-03 23:05:29] [OK] Packet 15 processed successfully
+[2026-12-03 23:05:30] [OK] Packet 16 processed successfully
+[2026-12-03 23:05:31] [DLQ] Packet 17 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:05:32] [OK] Packet 18 processed successfully
+[2026-12-03 23:05:33] [OK] Packet 19 processed successfully
+[2026-12-03 23:05:34] [OK] Packet 20 processed successfully
+[2026-12-03 23:05:35] [OK] Packet 21 processed successfully
+[2026-12-03 23:05:35] [DLQ] Packet 14 isolated: TIMEOUT
+[2026-12-03 23:05:36] [OK] Packet 22 processed successfully
+[2026-12-03 23:05:37] [DLQ] Packet 15 isolated: TIMEOUT
+[2026-12-03 23:05:38] [OK] Packet 23 processed successfully
+[2026-12-03 23:05:40] [DUP] Packet 18 discarded
+[2026-12-03 23:05:41] [OK] Packet 24 processed successfully
+[2026-12-03 23:05:42] [DUP] Packet 19 discarded
+[2026-12-03 23:05:43] [OK] Packet 25 processed successfully
+[2026-12-03 23:05:44] [DUP] Packet 20 discarded
+[2026-12-03 23:05:45] [OK] Packet 26 processed successfully
+[2026-12-03 23:05:46] [OK] Packet 27 processed successfully
+[2026-12-03 23:05:47] [DLQ] Packet 28 isolated: TIMEOUT
+[2026-12-03 23:05:48] [OK] Packet 29 processed successfully
+[2026-12-03 23:05:50] [OK] Packet 30 processed successfully
+[2026-12-03 23:05:51] [DLQ] Packet 31 isolated: TIMEOUT
+[2026-12-03 23:05:52] [OK] Packet 32 processed successfully
+[2026-12-03 23:05:53] [OK] Packet 33 processed successfully
+[2026-12-03 23:05:55] [DLQ] Packet 34 isolated: TIMEOUT
+[2026-12-03 23:05:56] [OK] Packet 35 processed successfully
+[2026-12-03 23:05:57] [OK] Packet 36 processed successfully
+[2026-12-03 23:05:58] [DLQ] Packet 37 isolated: TIMEOUT
+[2026-12-03 23:05:59] [OK] Packet 38 processed successfully
+[2026-12-03 23:06:00] [OK] Packet 39 processed successfully
+[2026-12-03 23:06:01] [DLQ] Packet 40 isolated: TIMEOUT
+[2026-12-03 23:06:02] [OK] Packet 41 processed successfully
+[2026-12-03 23:06:04] [OK] Packet 42 processed successfully
+[2026-12-03 23:06:05] [DLQ] Packet 43 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:06] [OK] Packet 44 processed successfully
+[2026-12-03 23:06:07] [OK] Packet 45 processed successfully
+[2026-12-03 23:06:08] [OK] Packet 46 processed successfully
+[2026-12-03 23:06:09] [OK] Packet 47 processed successfully
+[2026-12-03 23:06:10] [OK] Packet 48 processed successfully
+[2026-12-03 23:06:12] [OK] Packet 49 processed successfully
+[2026-12-03 23:06:13] [OK] Packet 50 processed successfully
+[2026-12-03 23:06:14] [OK] Packet 51 processed successfully
+[2026-12-03 23:06:15] [DLQ] Packet 52 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:16] [OK] Packet 53 processed successfully
+[2026-12-03 23:06:17] [DLQ] Packet 54 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:18] [DLQ] Packet 55 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:20] [OK] Packet 56 processed successfully
+[2026-12-03 23:06:21] [OK] Packet 57 processed successfully
+[2026-12-03 23:06:22] [OK] Packet 58 processed successfully
+[2026-12-03 23:06:23] [OK] Packet 59 processed successfully
+[2026-12-03 23:06:24] [OK] Packet 60 processed successfully
+[2026-12-03 23:06:25] [OK] Packet 61 processed successfully
+[2026-12-03 23:06:27] [OK] Packet 62 processed successfully
+[2026-12-03 23:06:28] [OK] Packet 63 processed successfully
+[2026-12-03 23:06:29] [OK] Packet 64 processed successfully
+[2026-12-03 23:06:30] [DLQ] Packet 65 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:31] [DLQ] Packet 66 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:33] [DLQ] Packet 67 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:34] [OK] Packet 68 processed successfully
+[2026-12-03 23:06:35] [OK] Packet 69 processed successfully
+[2026-12-03 23:06:36] [OK] Packet 70 processed successfully
+[2026-12-03 23:06:37] [OK] Packet 71 processed successfully
+[2026-12-03 23:06:39] [OK] Packet 72 processed successfully
+[2026-12-03 23:06:40] [OK] Packet 73 processed successfully
+[2026-12-03 23:06:41] [DLQ] Packet 74 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:42] [OK] Packet 75 processed successfully
+[2026-12-03 23:06:44] [OK] Packet 76 processed successfully
+[2026-12-03 23:06:45] [OK] Packet 77 processed successfully
+[2026-12-03 23:06:46] [OK] Packet 78 processed successfully
+[2026-12-03 23:06:47] [OK] Packet 79 processed successfully
+[2026-12-03 23:06:48] [OK] Packet 80 processed successfully
+[2026-12-03 23:06:50] [OK] Packet 81 processed successfully
+[2026-12-03 23:06:51] [DLQ] Packet 82 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:06:52] [OK] Packet 83 processed successfully
+[2026-12-03 23:06:53] [OK] Packet 84 processed successfully
+[2026-12-03 23:06:54] [OK] Packet 85 processed successfully
+[2026-12-03 23:06:55] [DLQ] Packet 86 isolated: REJECTED_FULL
+[2026-12-03 23:06:56] [DLQ] Packet 87 isolated: REJECTED_FULL
+[2026-12-03 23:06:58] [DLQ] Packet 88 isolated: REJECTED_FULL
+[2026-12-03 23:06:59] [DLQ] Packet 89 isolated: REJECTED_FULL
+[2026-12-03 23:07:00] [DLQ] Packet 90 isolated: REJECTED_FULL
+[2026-12-03 23:07:01] [DLQ] Packet 91 isolated: REJECTED_FULL
+[2026-12-03 23:07:02] [DLQ] Packet 92 isolated: REJECTED_FULL
+[2026-12-03 23:07:03] [DLQ] Packet 93 isolated: REJECTED_FULL
+[2026-12-03 23:07:04] [DLQ] Packet 94 isolated: REJECTED_FULL
+[2026-12-03 23:07:05] [DLQ] Packet 95 isolated: REJECTED_FULL
+[2026-12-03 23:07:06] [DLQ] Packet 96 isolated: CRC (COSMIC RAY)
+[2026-12-03 23:07:07] [OK] Packet 97 processed successfully
+[2026-12-03 23:07:08] [DLQ] Packet 98 isolated: REJECTED_FULL
+[2026-12-03 23:07:10] [DLQ] Packet 99 isolated: REJECTED_FULL
+[2026-12-03 23:07:11] [DLQ] Packet 100 isolated: REJECTED_FULL
+[2026-12-03 23:07:12] ============================================================
+[2026-12-03 23:07:12]               MISSION EXECUTION REPORT
+[2026-12-03 23:07:12] ============================================================
+[2026-12-03 23:07:12] Received: 105 | Processed: 69 | Corrupted: 13 | Timeouts: 7 | Duplicates: 3
+[2026-12-03 23:07:12] MISSION STATUS: COMPLETED
+[2026-12-03 23:07:12] END OF TRANSMISSION
+[2026-12-03 23:07:12] ============================================================

@@ -25,8 +25,9 @@ void idempotency_init(IdempotencyWindow *iw)
     iw->head = 0;
 }
 
-/* Bounded linear scan over IDEMPOTENCY_WINDOW: deterministic O(W) upper bound
- * with zero heap allocations or hash-collision worst cases. */
+/* Bounded linear scan over IDEMPOTENCY_WINDOW: deterministic
+O(W) upper bound with zero heap allocations or hash-collision
+worst cases. */
 bool idempotency_is_duplicate(IdempotencyWindow *iw, uint32_t seq_id)
 {
     if (iw == NULL)
@@ -39,14 +40,16 @@ bool idempotency_is_duplicate(IdempotencyWindow *iw, uint32_t seq_id)
     {
         if (iw->seen_ids[i] == seq_id)
         {
-            return true; /* Duplicate detected: reject without mutating window state. */
+            return true; /* Duplicate detected: reject without
+            mutating window state. */
         }
     }
 
     /* 2. Unseen ID: record at the oldest slot (head). */
     iw->seen_ids[iw->head] = seq_id;
 
-    /* 3. Advance head circularly via modulo arithmetic to evict the oldest entry. */
+    /* 3. Advance head circularly via modulo arithmetic
+    to evict the oldest entry. */
     iw->head = (iw->head + 1) % IDEMPOTENCY_WINDOW;
 
     return false; /* Novel packet accepted. */
