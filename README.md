@@ -7,17 +7,20 @@
 ![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-60A5FA.svg?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-A78BFA.svg?style=flat-square)
 
-![Talk: Além do Try/Catch](https://img.shields.io/badge/Talk-Al%C3%A9m%20do%20Try%2FCatch%2-8B5CF6.svg?style=flat-square)
 ![DevFest 2026](https://img.shields.io/badge/DevFest-2026-6366F1.svg?style=flat-square)
 
 **A high-resilience space telemetry engine in pure C11 demonstrating FDIR (Fault Detection, Isolation, and Recovery) without dynamic heap allocation or `try/catch` blocks.**
+
+*Developed as the practical demonstration for the talk:* <br>
+**🎤 Além do Try/Catch: Como projetar software resiliente para o mundo real?** <br>
+DevFest 2026 · São José dos Campos · Community Track
 
 </div>
 
 ---
 
 <p align="center">
-  🇺🇸 English | <a href="./README.pt-BR.md">🇧🇷 Português</a>
+<a href="./README.md"> 🇺🇸 English | <a href="./README.pt-BR.md">🇧🇷 Português</a>
 </p>
 
 ---
@@ -169,6 +172,25 @@ mission-critical-engine/
 ├── LICENSE                 # MIT License
 └── Makefile                # Incremental build with automatic .d header dependencies
 ```
+
+# 🎬 Project Demo
+
+See the Mission Critical Engine in action, simulating a satellite ground station receiving telemetry under unreliable network conditions.
+
+Watch the engine handle:
+
+* Normal telemetry processing.
+* Packet retransmissions and duplicate detection.
+* CRC32 corruption detection and isolation.
+* Buffer saturation and backpressure.
+* Mission execution logs and final report.
+
+<img width="1920" height="1020" alt="mission-demo - Copia - Trim" src="https://github.com/user-attachments/assets/b1159394-0c8a-4c74-8794-03e9eb39baf2" />
+
+
+<p align="center">
+<a href="docs/mission-demo.mp4">▶ Watch Full Demonstration (MP4)</a>
+</p>
 
 ---
 
